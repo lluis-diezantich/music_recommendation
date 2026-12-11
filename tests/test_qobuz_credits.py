@@ -9,6 +9,8 @@ not spending a request to do it. D42.
 
 from __future__ import annotations
 
+import datetime as dt
+
 ANANTA = ("Miguel Atwood-Ferguson, MainArtist, Producer, ComposerLyricist - "
           "Aja Monet, FeaturedArtist, SpokenWord")
 COVER = "Wanna, MainArtist - Mon Laferte, ComposerLyricist"
@@ -287,11 +289,12 @@ class TestCompilations:
         assert "aja monet - Ananta" not in out
 
 
-def test_a_redelivery_is_counted_by_the_pass_not_silently_dropped(qobuz, capsys):
+def test_a_redelivery_is_counted_by_the_pass_not_silently_dropped(qobuz, capsys, today):
     """The search payload let it through on a delivery date, so the pass has to
     own correcting itself -- "1 appearance" beside no printed row is a lie."""
     qobuz.discography = {1: []}
-    qobuz.index = {"Jorge Drexler": [hit(530, date="2026-10-25", album_title="Fui Yo")]}
+    delivered = (today - dt.timedelta(days=3)).isoformat()
+    qobuz.index = {"Jorge Drexler": [hit(530, date=delivered, album_title="Fui Yo")]}
     qobuz.albums = {"530": detail(530, date="2021-01-14", album_title="Fui Yo",
                                   billed=((50, "Sebastian Jantos"),),
                                   performers="Sebastian Jantos, MainArtist - "

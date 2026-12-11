@@ -7,6 +7,8 @@ are dropped before a request is spent, and what gets recorded.
 
 from __future__ import annotations
 
+import datetime as dt
+
 import pytest
 
 PRODUCER = "Carles Campi Campón"
@@ -68,9 +70,10 @@ def test_an_unknown_credit_family_is_refused_rather_than_ignored(labels):
 
 
 def test_the_real_date_overrides_a_delivery_date(labels, catalogue_row,
-                                                 album_detail_row, capsys):
+                                                 album_detail_row, capsys, today):
     """D42's 866 of 1163. The catalogue says today, album/get says 2019."""
-    labels.catalogues = {7: [catalogue_row("old", "Fui Yo", date="2026-10-30")]}
+    delivered = (today - dt.timedelta(days=3)).isoformat()
+    labels.catalogues = {7: [catalogue_row("old", "Fui Yo", date=delivered)]}
     labels.albums = {"old": album_detail_row(
         "old", "Fui Yo", f"Someone, MainArtist - {PRODUCER}, Producer",
         date="2019-01-14")}
