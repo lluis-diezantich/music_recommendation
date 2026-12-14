@@ -24,8 +24,8 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",            # coverage, so an untested file is visible
-    "ruff>=0.17.4",
-    "ty>=0.0.98",                 # types; everything here is annotated already
+    "ruff>=0.17.7",
+    "ty>=1.4.0",                 # types; everything here is annotated already
     "pre-commit>=4.7.0",            # ruff before the commit, not after it
 ]
 
